@@ -1,0 +1,8 @@
+{
+  "_comment": "Every reference the README cites. validate.py re-checks each one against the GitHub API.",
+  "vllm-71201":  {"pr": "vllm-project/vllm#71201", "project": "vLLM", "upstream": true},
+  "vllm-72321":  {"pr": "vllm-project/vllm#72321", "project": "vLLM", "upstream": true},
+  "ct2-2193":    {"pr": "OpenNMT/CTranslate2#2193", "project": "CTranslate2", "upstream": true},
+  "ct2-2199":    {"pr": "OpenNMT/CTranslate2#2199", "project": "CTranslate2", "upstream": true},
+  "warg-2":      {"pr": "UWARG/efs-aircraft-sil#2", "project": "WARG"}
+}
