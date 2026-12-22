@@ -10,7 +10,7 @@ Before that: RBC Borealis, Redstone Food Group, and Waterloo's drone team WARG[^
 
 [yushunyu.com](https://yushunyu.com) · [LinkedIn](https://www.linkedin.com/in/shunyu-yu-231729320/) · [s362yu@uwaterloo.ca](mailto:s362yu@uwaterloo.ca)
 
-<sub>References re-checked daily by a GitHub Action. Last run 2026-12-21: 5 checked, 5 grounded, 0 silent errors.</sub>
+<sub>References re-checked daily by a GitHub Action. Last run 2026-12-22: 5 checked, 5 grounded, 0 silent errors.</sub>
 
 [^1]: [vllm-project/vllm#71201](https://github.com/vllm-project/vllm/pull/71201): [Bugfix][LoRA] Avoid leaking CPU cache pin when GPU pin_adapter fails. Merged 2026-12-02.
 [^2]: [OpenNMT/CTranslate2#2193](https://github.com/OpenNMT/CTranslate2/pull/2193): Fix set_random_seed not reseeding thread-local CPU, CUDA, and MPS generators. Merged 2026-12-07.
