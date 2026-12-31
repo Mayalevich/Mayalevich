@@ -2,7 +2,7 @@
 """Build README.md from README.src.md, re-checking every cited reference first.
 
 Each reference in evidence.json is a pull request. It is looked up on the GitHub
-API and classified:
+API, or on the Forgejo instance named by its "forge" key, and classified:
 
   merged      the claim holds; cited normally
   open        cited as "in review"
@@ -31,18 +31,22 @@ def words(n):
     return NUMBERS[n] if n < len(NUMBERS) else str(n)
 
 
-def fetch_pr(ref, token):
+def fetch_pr(ref, token, forge=None):
     repo, number = ref.split("#")
-    req = urllib.request.Request(
-        f"https://api.github.com/repos/{repo}/pulls/{number}",
-        headers={"Accept": "application/vnd.github+json", "User-Agent": "profile-validator",
-                 **({"Authorization": f"Bearer {token}"} if token else {})},
-    )
+    headers = {"Accept": "application/json", "User-Agent": "profile-validator"}
+    if forge:  # Forgejo returns the same fields; never send it the GitHub token
+        api, page = f"{forge}/api/v1/repos/{repo}/pulls/{number}", f"{forge}/{repo}/pulls/{number}"
+    else:
+        api, page = f"https://api.github.com/repos/{repo}/pulls/{number}", f"https://github.com/{repo}/pull/{number}"
+        headers["Accept"] = "application/vnd.github+json"
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(api, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             pr = json.load(resp)
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
-        return {"status": "unreachable", "error": str(exc), "url": f"https://github.com/{repo}/pull/{number}"}
+        return {"status": "unreachable", "error": str(exc), "url": page}
     if pr.get("merged_at"):
         status = "merged"
     elif pr.get("state") == "open":
@@ -114,7 +118,7 @@ def main():
     personal_path = os.path.join(HERE, "personal.txt")
     personal = open(personal_path).read().strip() if os.path.exists(personal_path) else PERSONAL_PLACEHOLDER
 
-    results = {k: fetch_pr(e["pr"], token) for k, e in evidence.items()}
+    results = {k: fetch_pr(e["pr"], token, e.get("forge")) for k, e in evidence.items()}
     r = Renderer(evidence, results)
 
     def sub(m):

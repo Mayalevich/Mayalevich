@@ -1,6 +1,6 @@
 # Shunyu Yu
 
-EE at the University of Waterloo. Currently an ML research intern at the National Research Council of Canada, building offline voice commands for human–robot teams.
+EE at the University of Waterloo. Most recently an ML research intern at the National Research Council of Canada, building offline voice commands for human–robot teams.
 
 I like the layer between a model and the GPU: memory, serving, reproducibility. When a library I depend on breaks, I fix it upstream. {{upstream}}
 
